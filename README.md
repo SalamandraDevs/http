@@ -30,18 +30,19 @@ keeps the branches, hooks, and routes that serve only its own concern.
   `rateLimitPolicySchema`.
 - The outbound HTTP client (`makeApiRequest`). A transport failure throws, but an HTTP
   failure status returns a problem, so callers branch on `ok` rather than catching. An
-  optional `responseSchema` validates and types the success body, and `forwardRequestId`
-  sends the execution context's request id as `x-request-id`; it is off by default, so
-  third-party calls never carry the platform's id, and is set only for platform peers.
+  optional `responseSchema` validates and types the success body, and an optional
+  `executionCtx` sends the bound request id as `x-request-id`; it is omitted by default, so
+  third-party calls never carry the platform's id, and is passed only for platform peers.
 
 ## Built on Core
 
-The request-scoped execution context (`ExecutionContext`, `runWithExecutionCtx`,
-`getExecutionCtx`), the `SessionGrant`, the `IAccessTokenVerifier`, and the record cursor
-(`recordFindCursorSchema`, `RecordFindCursor`) live in `@salamandradevs/core`. The plugins
-here only bind those primitives to the Fastify lifecycle: `executionContextPlugin` runs each
-request inside the Core context, `authenticationPlugin` fills `request.sessionGrant` from
-the verifier, and the outbound client reads the bound request id with `getExecutionCtx`.
+The request-scoped execution context (`ExecutionContext`, `IExecutionCtxProvider`,
+`ExecutionCtxProvider`), the `SessionGrant`, the `IAccessTokenVerifier`, and the record
+cursor (`recordFindCursorSchema`, `RecordFindCursor`) live in `@salamandradevs/core`. The
+plugins here only bind those primitives to the Fastify lifecycle: `executionContextPlugin`
+runs each request inside the provider the service passes in its options,
+`authenticationPlugin` fills `request.sessionGrant` from the verifier, and the outbound
+client reads the bound request id from the `executionCtx` the caller passes.
 
 ### Peer Dependencies
 

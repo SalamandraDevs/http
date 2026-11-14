@@ -183,8 +183,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0)
       '@salamandradevs/core':
-        specifier: ^0.4.0
-        version: 0.4.0(@types/node@26.6.6)
+        specifier: ^0.5.0
+        version: 0.5.0(@types/node@26.6.6)
       '@types/eslint':
         specifier: ^9.6.1
         version: 9.6.1
@@ -368,16 +368,16 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@salamandradevs/core@0.4.0':
-    resolution: {integrity: sha512-iFsc4rZJnMEONljM2yU/QnmxhavZpTJSjCD1sPzgiFHx7ElfjdZq2Xjd4BUCqEETARK6ttuZpasFohaavAMI1w==}
-    engines: {node: '>=24'}
-
-  '@salamandradevs/tools@0.1.5':
-    resolution: {integrity: sha512-6C4rOARHI7QpSK/kEs5Yv5J134W1daJZoL3Q2IXJnc655ekDWCxMjq4ViLWuQ0RATe0twglf9Q2vnezNQvvXJw==}
+  '@salamandradevs/core@0.5.0':
+    resolution: {integrity: sha512-1VE2Kg0zcOHEX0zbcD2/ou50P+gEkVhPjnZ50YDYkHoM3wkVW8DKlp16W/HdIKUJfGxZiVSIGUwrEz2Tyi+/UQ==}
     engines: {node: '>=24'}
 
   '@salamandradevs/tools@0.2.0':
     resolution: {integrity: sha512-o8ITC0PAwUhkBHgegBAOX+HnQdQOWQBLZCB+7y0kpGWb9/qUY/ChbvTRe79tmIaLNLpF0jp3anyTR0By7RImLA==}
+    engines: {node: '>=24'}
+
+  '@salamandradevs/tools@0.2.1':
+    resolution: {integrity: sha512-7yqM0ttkwbJzrwu7d1i5I23GGBvZDejCZ5KUtLfe1XEWArjg4t+keOtGWt5T2ibN3Nx63UCNw4eh4xFQYUe3qQ==}
     engines: {node: '>=24'}
 
   '@shikijs/engine-oniguruma@3.23.0':
@@ -1384,9 +1384,9 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@salamandradevs/core@0.4.0(@types/node@26.6.6)':
+  '@salamandradevs/core@0.5.0(@types/node@26.6.6)':
     dependencies:
-      '@salamandradevs/tools': 0.1.5
+      '@salamandradevs/tools': 0.2.1
       jose: 6.2.17
       mongodb: 7.9.0
       mysql2: 3.24.6(@types/node@26.6.6)
@@ -1401,11 +1401,11 @@ snapshots:
       - snappy
       - socks
 
-  '@salamandradevs/tools@0.1.5':
+  '@salamandradevs/tools@0.2.0':
     dependencies:
       zod: 4.6.7
 
-  '@salamandradevs/tools@0.2.0':
+  '@salamandradevs/tools@0.2.1':
     dependencies:
       zod: 4.6.7
 

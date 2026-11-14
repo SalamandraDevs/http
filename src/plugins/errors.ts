@@ -70,10 +70,15 @@ function handleApiError(
     slug = 'rate-limit-exceeded';
     title = 'Too many requests';
     detail = error.message;
-  } else if (error.name === 'INTERNAL_ERROR' || error.name === 'CONFIG_ERROR') {
+  } else if (
+    error.name === 'INTERNAL_ERROR' ||
+    error.name === 'CONFIG_ERROR' ||
+    error.name === 'EXECUTION_CONTEXT_ERROR'
+  ) {
     // CONFIG_ERROR covers invalid durable infrastructure state, such as a signing-key lifecycle
-    // document that violates its invariants. It is a server fault, and its message may name
-    // internal paths, so the client sees only the generic title.
+    // document that violates its invariants. EXECUTION_CONTEXT_ERROR means a route or task
+    // runs without a bound context, a wiring fault. Both are server faults whose messages may
+    // name internals, so the client sees only the generic title.
     status = 500;
     slug = 'internal-error';
     title = 'Internal server error';

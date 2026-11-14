@@ -1,5 +1,4 @@
 import fastifyPlugin from 'fastify-plugin';
-import { runWithExecutionCtx } from '@salamandradevs/core';
 import { CustomError } from '@salamandradevs/tools/shared';
 import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import type { FastifyReply, FastifyRequest } from 'fastify';
@@ -8,17 +7,20 @@ import type { ExecutionContext } from '@salamandradevs/core';
 import type { ExecutionContextPluginOptions } from './types.js';
 
 /**
- * Registers the bridge from trusted Fastify session grants to Core AsyncLocalStorage
- * context.
+ * Registers the bridge from trusted Fastify session grants to the service's execution
+ * context provider.
  *
  * @param fastify - Fastify registration scope.
- * @param options - Baseline public context bound before authentication.
+ * @param options - Baseline public context bound before authentication, and the provider
+ *   that binds it.
  * @returns - Completed plugin registration.
  */
 function executionContextPluginImpl(
   fastify: FastifyInstance,
   options: ExecutionContextPluginOptions
 ): Promise<void> {
+  const { executionCtx } = options;
+
   fastify.addHook('onRequest', (request, reply, done): void => {
     void reply;
     const executionContext: ExecutionContext = {
@@ -31,11 +33,11 @@ function executionContextPluginImpl(
       }
     };
 
-    runWithExecutionCtx(executionContext, done);
+    executionCtx.run(executionContext, done);
   });
 
   /**
-   * Starts the downstream Fastify lifecycle inside the Core execution context.
+   * Starts the downstream Fastify lifecycle inside the authenticated execution context.
    *
    * @param request - Authenticated request carrying a trusted session grant.
    * @param reply - Unused Fastify response required by the pre-handler contract.
@@ -68,7 +70,7 @@ function executionContextPluginImpl(
       }
     };
 
-    runWithExecutionCtx(executionContext, done);
+    executionCtx.run(executionContext, done);
   }
 
   fastify.decorate('bindExecutionContext', bindExecutionContext);
@@ -76,7 +78,7 @@ function executionContextPluginImpl(
   return Promise.resolve();
 }
 
-/** Infrastructure plugin that publishes Core execution-context binding to protected routes. */
+/** Infrastructure plugin that publishes execution-context binding to protected routes. */
 export const executionContextPlugin: FastifyPluginAsync<ExecutionContextPluginOptions> =
   fastifyPlugin(executionContextPluginImpl, {
     name: 'http-execution-context',

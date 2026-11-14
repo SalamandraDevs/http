@@ -1,4 +1,3 @@
-import { getExecutionCtx } from '@salamandradevs/core';
 import { CustomError } from '@salamandradevs/tools/shared';
 import type { z } from 'zod';
 
@@ -16,8 +15,8 @@ const unknownError: string = 'An unknown error occurred, check api server connec
  * not: it returns `ok: false` with a problem, so callers branch on `ok` instead of
  * catching. An `application/problem+json` body that matches {@link problemDetailsSchema} is
  * returned as sent; any other failure body becomes a problem with the `about:blank` type.
- * With `forwardRequestId`, the current execution context's request id is sent as
- * `x-request-id`; set it only for platform peers. With `responseSchema`, the success body
+ * With `executionCtx`, the request id bound to the current execution context is sent as
+ * `x-request-id`; pass it only for platform peers. With `responseSchema`, the success body
  * is validated and typed by the schema.
  * @example
  *
@@ -26,7 +25,7 @@ const unknownError: string = 'An unknown error occurred, check api server connec
  *   authUrl,
  *   `/auth/v1/users/${recordId}`,
  *   { method: 'GET' },
- *   { forwardRequestId: true, responseSchema: userViewSchema }
+ *   { executionCtx, responseSchema: userViewSchema }
  * );
  *
  * if (!result.ok) {
@@ -43,8 +42,8 @@ const unknownError: string = 'An unknown error occurred, check api server connec
  * @throws {CustomError} API_CALL_ERROR when the request cannot reach the server.
  * @throws {CustomError} PARSE_RESPONSE_ERROR when the body cannot be read, or a success
  *   body fails `responseSchema`.
- * @throws {CustomError} RESOURCE_NOT_FOUND when `forwardRequestId` is set outside a bound
- *   execution context.
+ * @throws {CustomError} EXECUTION_CONTEXT_ERROR when `executionCtx` is given outside a
+ *   bound execution context.
  */
 export async function makeApiRequest<T>(
   baseUrl: string,
@@ -54,8 +53,8 @@ export async function makeApiRequest<T>(
 ): Promise<ApiResponse<T>> {
   const headers: Headers = new Headers(init.headers);
 
-  if (options.forwardRequestId) {
-    headers.set('x-request-id', getExecutionCtx().request.requestId);
+  if (options.executionCtx) {
+    headers.set('x-request-id', options.executionCtx.get().request.requestId);
   }
 
   let response: Response;

@@ -1,3 +1,4 @@
+import type { IExecutionCtxProvider } from '@salamandradevs/core';
 import type { z } from 'zod';
 
 import type { ProblemDetails } from '../schemas/types.js';
@@ -17,11 +18,11 @@ export type ApiResponse<T> =
 /**
  * Per-call options of {@link makeApiRequest}.
  *
- * - ForwardRequestId: Sends the execution context's request id as `x-request-id`; off by
+ * - ExecutionCtx: Provider whose bound request id is sent as `x-request-id`; omitted by
  *   default, so third parties never receive the platform's id.
  * - ResponseSchema: Schema that validates the success body and types `data`.
  */
 export type ApiRequestOptions<T> = Readonly<{
-  forwardRequestId?: boolean;
+  executionCtx?: IExecutionCtxProvider;
   responseSchema?: z.ZodType<T>;
 }>;

@@ -1,6 +1,6 @@
 import type { RateLimitPluginOptions } from '@fastify/rate-limit';
 import type { BaseRecord, RecordFindCursor, FindResult } from '@salamandradevs/core';
-import type { IAccessTokenVerifier } from '@salamandradevs/core';
+import type { IAccessTokenVerifier, IExecutionCtxProvider } from '@salamandradevs/core';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
 import type { RateLimitPolicy } from '../schemas/types.js';
@@ -58,10 +58,13 @@ export type AuthorizationPluginOptions = Readonly<{
  *
  * - DefaultActorId: Actor bound before authentication establishes a session grant.
  * - DefaultTenantId: Tenant bound before authentication establishes a session grant.
+ * - ExecutionCtx: Service-owned provider that binds the context to each request's async
+ *   scope.
  */
 export type ExecutionContextPluginOptions = Readonly<{
   defaultActorId: string;
   defaultTenantId: string;
+  executionCtx: IExecutionCtxProvider;
 }>;
 
 /**

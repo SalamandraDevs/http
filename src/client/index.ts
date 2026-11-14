@@ -1,2 +1,2 @@
-export * from './api-request.js';
+export * from './request.js';
 export * from './types.js';
