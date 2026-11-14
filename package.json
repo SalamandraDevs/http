@@ -1,6 +1,6 @@
 {
   "name": "@salamandradevs/http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fastify plugins: RFC 9457 problem responses, rate limiting, auth, execution context, and cursor pagination",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
@@ -58,24 +58,24 @@
     "@salamandradevs/tools": "^0.2.0"
   },
   "devDependencies": {
-    "@salamandradevs/core": "^0.5.0",
-    "fastify": "^5.7.4",
-    "fastify-plugin": "^5.1.0",
-    "zod": "^4.5.4",
     "@eslint/js": "^10.0.1",
+    "@salamandradevs/core": "^0.5.0",
     "@types/eslint": "^9.6.1",
     "@types/node": "^26.3.0",
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^64.2.1",
     "eslint-plugin-prettier": "^5.5.6",
+    "fastify": "^5.7.4",
+    "fastify-plugin": "^5.1.0",
     "globals": "^17.7.0",
     "prettier": "^3.9.5",
     "prettier-plugin-jsdoc": "^1.8.1",
     "simple-git-hooks": "^2.13.1",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.64.0"
+    "typescript-eslint": "^8.64.0",
+    "zod": "^4.5.4"
   },
   "keywords": [
     "fastify",
