@@ -176,8 +176,8 @@ importers:
         specifier: ^10.0.0
         version: 10.3.0
       '@salamandradevs/tools':
-        specifier: ^0.1.5
-        version: 0.1.5
+        specifier: ^0.2.0
+        version: 0.2.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -374,6 +374,10 @@ packages:
 
   '@salamandradevs/tools@0.1.5':
     resolution: {integrity: sha512-6C4rOARHI7QpSK/kEs5Yv5J134W1daJZoL3Q2IXJnc655ekDWCxMjq4ViLWuQ0RATe0twglf9Q2vnezNQvvXJw==}
+    engines: {node: '>=24'}
+
+  '@salamandradevs/tools@0.2.0':
+    resolution: {integrity: sha512-o8ITC0PAwUhkBHgegBAOX+HnQdQOWQBLZCB+7y0kpGWb9/qUY/ChbvTRe79tmIaLNLpF0jp3anyTR0By7RImLA==}
     engines: {node: '>=24'}
 
   '@shikijs/engine-oniguruma@3.23.0':
@@ -1398,6 +1402,10 @@ snapshots:
       - socks
 
   '@salamandradevs/tools@0.1.5':
+    dependencies:
+      zod: 4.6.7
+
+  '@salamandradevs/tools@0.2.0':
     dependencies:
       zod: 4.6.7
 

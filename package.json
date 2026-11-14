@@ -55,7 +55,7 @@
     "@fastify/cors": "^11.0.0",
     "@fastify/helmet": "^13.0.0",
     "@fastify/rate-limit": "^10.0.0",
-    "@salamandradevs/tools": "^0.1.5"
+    "@salamandradevs/tools": "^0.2.0"
   },
   "devDependencies": {
     "@salamandradevs/core": "^0.4.0",
