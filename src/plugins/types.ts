@@ -1,0 +1,96 @@
+import type { RateLimitPluginOptions } from '@fastify/rate-limit';
+import type { BaseRecord, RecordFindCursor, FindResult } from '@salamandradevs/core';
+import type { IAccessTokenVerifier } from '@salamandradevs/core';
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+
+import type { RateLimitPolicy } from '../schemas/types.js';
+
+/** Rate-limit hook that rejects a request whose counter is over its limit. */
+export type RateLimitHook = (
+  request: FastifyRequest,
+  reply: FastifyReply
+) => Promise<void>;
+
+/** Derives the key a rate-limit counter counts by. */
+export type RateLimitKeyGenerator = (request: FastifyRequest) => string;
+
+/** Limiter check built by `fastify.createRateLimit`, counted in its own store. */
+export type RateLimitCheck = ReturnType<FastifyInstance['createRateLimit']>;
+
+/** Outcome of one {@link RateLimitCheck} for a request. */
+export type RateLimitCheckResult = Awaited<ReturnType<RateLimitCheck>>;
+
+/**
+ * Options required to register API-wide HTTP security policy.
+ *
+ * - PublicRateLimit: Policy of the per-IP public tier.
+ * - Store: Limiter store options forwarded to `@fastify/rate-limit`; when omitted, every
+ *   check keeps its counters in process memory.
+ * - TierGuard: When set, every route must declare exactly one public or exempt tier;
+ *   `docsPrefix` names a scope whose tier comes from a scope-level hook.
+ */
+export type SecurityPluginOptions = Readonly<{
+  publicRateLimit: RateLimitPolicy;
+  store?: Pick<RateLimitPluginOptions, 'redis' | 'skipOnError' | 'nameSpace'>;
+  tierGuard?: Readonly<{ docsPrefix?: string }>;
+}>;
+
+/**
+ * Options required to register the bearer access authentication boundary.
+ *
+ * - TokenVerifier: Verifier that turns a bearer access token into a session grant.
+ */
+export type AuthenticationPluginOptions = Readonly<{
+  tokenVerifier: IAccessTokenVerifier;
+}>;
+
+/**
+ * Options required to register the common authorization hooks.
+ *
+ * - DefaultTenantId: Tenant a session must belong to for default-tenant routes.
+ */
+export type AuthorizationPluginOptions = Readonly<{
+  defaultTenantId: string;
+}>;
+
+/**
+ * Options required to bind the baseline execution context of each request.
+ *
+ * - DefaultActorId: Actor bound before authentication establishes a session grant.
+ * - DefaultTenantId: Tenant bound before authentication establishes a session grant.
+ */
+export type ExecutionContextPluginOptions = Readonly<{
+  defaultActorId: string;
+  defaultTenantId: string;
+}>;
+
+/**
+ * Options required to register the shared RFC 9457 error boundary.
+ *
+ * - RaiseError: When true, the boundary logs the full serialized error, including the stack
+ *   and `cause` chain; when false it logs a compact line.
+ * - ProblemTypeBase: Base every problem `type` URI is resolved against
+ *   (`<publicUrls.api>/problems/`), so the host is configured, not fixed in code.
+ */
+export type ErrorsPluginOptions = Readonly<{
+  raiseError: boolean;
+  problemTypeBase: URL;
+}>;
+
+/**
+ * Reply-local cursor codec state prepared by the pagination decorator.
+ *
+ * - NextCursor: Opaque transport cursor to append to the successful response payload.
+ */
+export type RecordCursor = Readonly<{
+  nextCursor: string;
+}>;
+
+/** Minimal record page item shape needed to prepare outgoing cursor metadata. */
+export type RecordCursorSource = Pick<BaseRecord, 'createdAt' | 'recordId'>;
+
+/** Request decorator that translates an optional HTTP cursor into Core pagination input. */
+export type DecodeCursor = (cursor: string | undefined) => RecordFindCursor | null;
+
+/** Reply decorator that prepares outgoing record pagination metadata. */
+export type EncodeCursor = <T extends RecordCursorSource>(result: FindResult<T>) => void;

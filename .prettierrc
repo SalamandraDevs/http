@@ -1,0 +1,11 @@
+{
+  "semi": true,
+  "trailingComma": "none",
+  "singleQuote": true,
+  "printWidth": 90,
+  "tabWidth": 2,
+  "plugins": ["prettier-plugin-jsdoc"],
+  "jsdocPrintWidth": 92,
+  "tsdoc": true,
+  "jsdocTagsOrder": "{\"group\": 15.5}"
+}
