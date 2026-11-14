@@ -1,7 +1,7 @@
 {
   "name": "@salamandradevs/http",
   "version": "0.1.0",
-  "description": "Shared Fastify plugins, hook types, and transport schemas",
+  "description": "Fastify plugins: RFC 9457 problem responses, rate limiting, auth, execution context, and cursor pagination",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "engines": {
@@ -76,5 +76,15 @@
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.64.0"
-  }
+  },
+  "keywords": [
+    "fastify",
+    "fastify-plugin",
+    "rfc9457",
+    "problem-details",
+    "rate-limit",
+    "authentication",
+    "pagination",
+    "zod"
+  ]
 }
