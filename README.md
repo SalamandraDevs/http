@@ -28,6 +28,12 @@ keeps the branches, hooks, and routes that serve only its own concern.
 - The `PreHandlerHooks` / `OnRequestHooks` hook-array types, the pagination schemas
   (`paginationQuerySchema`, `createPageSchema`), the shared `recordParamsSchema`, and the
   `rateLimitPolicySchema`.
+- The OpenAPI document schemas (`openApiDocumentSchema`, `createServiceDocumentSchema`, and
+  the path-item, operation, method, and security-requirement schemas behind them) that state
+  the rules a service document must meet to be republished at the platform origin: OpenAPI
+  3.1 only, no `servers` on a path item or an operation, no `apiKey` scheme (the gateway owns
+  that name), and no path outside the service's prefix. The gateway validates every document
+  it fetches with them, and each service checks its own document at startup.
 - The outbound HTTP client (`makeApiRequest`). A transport failure throws, but an HTTP
   failure status returns a problem, so callers branch on `ok` rather than catching. An
   optional `responseSchema` validates and types the success body, and an optional
@@ -64,8 +70,8 @@ type-checks on its own; consumers never install them from here.
 ## Project Shape
 
 `src/plugins` holds the shared Fastify plugins and their option and hook types. `src/schemas`
-holds the transport schemas (problems, pagination, record params, rate-limit policy) and the
-types inferred from them. `src/hooks` holds the pre-handler and on-request hook-array types
+holds the transport schemas (problems, pagination, record params, rate-limit policy, OpenAPI
+service documents) and the types inferred from them. `src/hooks` holds the pre-handler and on-request hook-array types
 that the service composers specialize. `src/client` holds the outbound `makeApiRequest`
 client and its result types. `src/types.ts` declares the Fastify decorations the package
 publishes.
