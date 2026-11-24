@@ -1,6 +1,6 @@
 {
   "name": "@salamandradevs/http",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Fastify plugins: RFC 9457 problem responses, rate limiting, auth, execution context, and cursor pagination",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
