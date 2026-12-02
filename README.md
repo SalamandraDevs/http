@@ -20,11 +20,13 @@ keeps the branches, hooks, and routes that serve only its own concern.
   `requireDefaultTenantSession`).
 - An execution-context plugin (`executionContextPlugin`) that binds Core's request-scoped
   context to the Fastify lifecycle.
-- A security plugin (`securityPlugin`) that registers security headers, CORS, and the shared
-  rate-limit tiers. The limiter store and the startup tier guard are options: an edge
-  service passes a shared Redis store so replicas count together, and a service behind the
-  edge omits the store to keep counters in process memory and sets `tierGuard` so every
-  route must declare exactly one deliberate tier.
+- A security plugin (`securityPlugin`) that registers security headers and CORS.
+- A rate-limit plugin (`rateLimitPlugin`) that publishes the shared rate-limit tiers. The
+  limiter store and the startup tier guard are options: an edge service passes a shared
+  Redis store so replicas count together, and a service behind the edge omits the store to
+  keep counters in process memory and sets `tierGuard` so every route must declare exactly
+  one deliberate tier. `@fastify/rate-limit` is registered in a private scope, so a route's
+  `config.rateLimit` attaches no library limiter.
 - The `PreHandlerHooks` / `OnRequestHooks` hook-array types, the pagination schemas
   (`paginationQuerySchema`, `createPageSchema`), the shared `recordParamsSchema`, and the
   `rateLimitPolicySchema`.

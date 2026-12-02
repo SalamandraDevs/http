@@ -20,16 +20,23 @@ function authorizationPluginImpl(
    * Requires the verified administrator role for privileged operations.
    *
    * @param request - Request carrying the verified session grant.
+   * @returns Resolves when the session grant carries the administrator role.
+   * @throws {CustomError} AUTHORIZATION_DENIED, as the rejection, when the session grant
+   *   lacks the administrator role.
    */
-  function requireAdminRole(request: FastifyRequest): void {
+  function requireAdminRole(request: FastifyRequest): Promise<void> {
     const sessionGrant: SessionGrant | undefined = request.sessionGrant;
 
     if (!sessionGrant?.roles.includes('admin')) {
-      throw new CustomError({
-        name: 'AUTHORIZATION_DENIED',
-        message: 'Administrator role is required'
-      });
+      return Promise.reject(
+        new CustomError({
+          name: 'AUTHORIZATION_DENIED',
+          message: 'Administrator role is required'
+        })
+      );
     }
+
+    return Promise.resolve();
   }
 
   /**
@@ -39,18 +46,23 @@ function authorizationPluginImpl(
    * Compares the session grant's tenant with `options.defaultTenantId`, so a route that
    * manages a default-tenant resource cannot be used from another tenant.
    * @param request - Request carrying the verified session grant.
-   * @throws {CustomError} AUTHORIZATION_DENIED when the session's tenant is not the default
-   *   tenant.
+   * @returns Resolves when the session belongs to the default tenant.
+   * @throws {CustomError} AUTHORIZATION_DENIED, as the rejection, when the session's tenant
+   *   is not the default tenant.
    */
-  function requireDefaultTenantSession(request: FastifyRequest): void {
+  function requireDefaultTenantSession(request: FastifyRequest): Promise<void> {
     const sessionGrant: SessionGrant | undefined = request.sessionGrant;
 
     if (sessionGrant?.tenantId !== options.defaultTenantId) {
-      throw new CustomError({
-        name: 'AUTHORIZATION_DENIED',
-        message: 'Key administration is restricted to the default-tenant administrator'
-      });
+      return Promise.reject(
+        new CustomError({
+          name: 'AUTHORIZATION_DENIED',
+          message: 'Key administration is restricted to the default-tenant administrator'
+        })
+      );
     }
+
+    return Promise.resolve();
   }
 
   fastify.decorate('requireAdminRole', requireAdminRole);

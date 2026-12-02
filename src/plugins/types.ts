@@ -1,4 +1,4 @@
-import type { RateLimitPluginOptions } from '@fastify/rate-limit';
+import type { RateLimitPluginOptions as LimiterPluginOptions } from '@fastify/rate-limit';
 import type { BaseRecord, RecordFindCursor, FindResult } from '@salamandradevs/core';
 import type { IAccessTokenVerifier, IExecutionCtxProvider } from '@salamandradevs/core';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -21,7 +21,7 @@ export type RateLimitCheck = ReturnType<FastifyInstance['createRateLimit']>;
 export type RateLimitCheckResult = Awaited<ReturnType<RateLimitCheck>>;
 
 /**
- * Options required to register API-wide HTTP security policy.
+ * Options required to register the shared rate-limit tiers.
  *
  * - PublicRateLimit: Policy of the per-IP public tier.
  * - Store: Limiter store options forwarded to `@fastify/rate-limit`; when omitted, every
@@ -29,9 +29,9 @@ export type RateLimitCheckResult = Awaited<ReturnType<RateLimitCheck>>;
  * - TierGuard: When set, every route must declare exactly one public or exempt tier;
  *   `docsPrefix` names a scope whose tier comes from a scope-level hook.
  */
-export type SecurityPluginOptions = Readonly<{
+export type RateLimitPluginOptions = Readonly<{
   publicRateLimit: RateLimitPolicy;
-  store?: Pick<RateLimitPluginOptions, 'redis' | 'skipOnError' | 'nameSpace'>;
+  store?: Pick<LimiterPluginOptions, 'redis' | 'skipOnError' | 'nameSpace'>;
   tierGuard?: Readonly<{ docsPrefix?: string }>;
 }>;
 

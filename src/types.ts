@@ -9,8 +9,8 @@ declare module 'fastify' {
   /** Decorations published by the shared HTTP plugins. */
   interface FastifyInstance {
     authenticateRequest: (request: FastifyRequest) => Promise<void>;
-    requireAdminRole: (request: FastifyRequest) => void;
-    requireDefaultTenantSession: (request: FastifyRequest) => void;
+    requireAdminRole: (request: FastifyRequest) => Promise<void>;
+    requireDefaultTenantSession: (request: FastifyRequest) => Promise<void>;
     rateLimitHook: (
       policy: RateLimitPolicy,
       keyGenerator?: RateLimitKeyGenerator
