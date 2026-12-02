@@ -3,6 +3,7 @@ import type { BaseRecord, RecordFindCursor, FindResult } from '@salamandradevs/c
 import type { IAccessTokenVerifier, IExecutionCtxProvider } from '@salamandradevs/core';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
+import type { OnRequestHooks } from '../hooks/types.js';
 import type { RateLimitPolicy } from '../schemas/types.js';
 
 /** Rate-limit hook that rejects a request whose counter is over its limit. */
@@ -19,6 +20,42 @@ export type RateLimitCheck = ReturnType<FastifyInstance['createRateLimit']>;
 
 /** Outcome of one {@link RateLimitCheck} for a request. */
 export type RateLimitCheckResult = Awaited<ReturnType<RateLimitCheck>>;
+
+/**
+ * Access levels a service's routes declare in `config.access`, filled by the service.
+ *
+ * @remarks
+ * Empty in this package. A service lists its level names by augmenting this interface, so
+ * `config.access` and {@link AccessPluginOptions} accept only those names:
+ *
+ * ```ts
+ * declare module '@salamandradevs/http' {
+ *   interface RouteAccessLevels {
+ *     keyed: true;
+ *     public: true;
+ *     exempt: true;
+ *   }
+ * }
+ * ```
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- augmented by services
+export interface RouteAccessLevels {}
+
+/** Access level name a route declares; one of the service's {@link RouteAccessLevels}. */
+export type RouteAccessLevel = Extract<keyof RouteAccessLevels, string>;
+
+/**
+ * Options required to register the access plugin.
+ *
+ * - Levels: Tier hooks of each access level, put first in a route's `onRequest`.
+ * - DefaultLevel: Level of a route that declares no `config.access`; the most restrictive
+ *   one, so a forgotten declaration fails closed.
+ * - TLevel: Level names the options accept; the service's {@link RouteAccessLevel}.
+ */
+export type AccessPluginOptions<TLevel extends string = RouteAccessLevel> = Readonly<{
+  levels: Readonly<Record<TLevel, OnRequestHooks>>;
+  defaultLevel: TLevel;
+}>;
 
 /**
  * Options required to register the shared rate-limit tiers.

@@ -27,6 +27,10 @@ keeps the branches, hooks, and routes that serve only its own concern.
   keep counters in process memory and sets `tierGuard` so every route must declare exactly
   one deliberate tier. `@fastify/rate-limit` is registered in a private scope, so a route's
   `config.rateLimit` attaches no library limiter.
+- An access plugin (`accessPlugin`) that gives every later route the tier hooks of the
+  access level it declares in `config.access`. The service passes the hooks of each level
+  and the level of an undeclared route, and lists its level names by augmenting
+  `RouteAccessLevels`, so routes never list their tier hooks by hand.
 - The `PreHandlerHooks` / `OnRequestHooks` hook-array types, the pagination schemas
   (`paginationQuerySchema`, `createPageSchema`), the shared `recordParamsSchema`, and the
   `rateLimitPolicySchema`.

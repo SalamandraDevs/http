@@ -1,3 +1,4 @@
+export * from './access.js';
 export * from './authentication.js';
 export * from './authorization.js';
 export * from './errors.js';
