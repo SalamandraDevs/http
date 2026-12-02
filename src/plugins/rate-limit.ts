@@ -1,7 +1,7 @@
 import rateLimit from '@fastify/rate-limit';
 import fastifyPlugin from 'fastify-plugin';
 import { CustomError } from '@salamandradevs/tools/shared';
-import type { FastifyInstance, FastifyPluginAsync, RouteOptions } from 'fastify';
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import type { RateLimitPolicy } from '../schemas/types.js';
@@ -18,13 +18,10 @@ import type { RateLimitPluginOptions } from './types.js';
  * `exemptRateLimit` hooks. The library's `createRateLimit` and its `onRoute` hook stay in
  * the private scope, which holds no route, so a route's `config.rateLimit` attaches no
  * library limiter and the published tiers are the only way to limit a route. Counters live
- * in the store from `options.store`, or in process memory when it is omitted. With
- * `options.tierGuard`, an `onRoute` guard rejects at startup a route whose `onRequest`
- * lacks exactly one public or exempt tier, so no route ships without a deliberate limit.
+ * in the store from `options.store`, or in process memory when it is omitted. Which tier a
+ * route gets comes from its declared access, through {@link accessPlugin}.
  * @param fastify - Fastify registration scope.
- * @param options - Public tier policy, limiter store, and tier guard settings.
- * @throws {CustomError} CONFIG_ERROR when the tier guard is set and a route declares no
- *   tier, both tiers, or a `config.rateLimit`.
+ * @param options - Public tier policy and limiter store.
  */
 async function rateLimitPluginImpl(
   fastify: FastifyInstance,
@@ -74,7 +71,7 @@ async function rateLimitPluginImpl(
     }
 
     /**
-     * Marks a route as deliberately unlimited; the guard recognizes it by identity.
+     * Marks a route as deliberately unlimited.
      *
      * @returns Resolved promise; the hook counts nothing.
      */
@@ -92,36 +89,6 @@ async function rateLimitPluginImpl(
     fastify.decorate('rateLimitHook', rateLimitHook);
     fastify.decorate('publicRateLimit', publicRateLimit);
     fastify.decorate('exemptRateLimit', exemptRateLimit);
-  });
-
-  if (!options.tierGuard) {
-    return;
-  }
-
-  const docsPrefix: string | undefined = options.tierGuard.docsPrefix;
-
-  fastify.addHook('onRoute', (routeOptions: RouteOptions): void => {
-    const url: string = routeOptions.url;
-
-    // The docs scope receives the public tier from a scope-level hook, invisible here.
-    if (docsPrefix && (url === docsPrefix || url.startsWith(`${docsPrefix}/`))) {
-      return;
-    }
-
-    const onRequest: unknown[] = [routeOptions.onRequest ?? []].flat();
-    const tiers: number = onRequest.filter(
-      (hook: unknown): boolean =>
-        hook === fastify.publicRateLimit || hook === fastify.exemptRateLimit
-    ).length;
-
-    // `config.rateLimit` attaches no limiter here, but the library's checks still append
-    // its `groupId` to their counter key, so a route could split its own tier counter.
-    if (tiers !== 1 || routeOptions.config?.rateLimit !== undefined) {
-      throw new CustomError({
-        name: 'CONFIG_ERROR',
-        message: `Route ${String(routeOptions.method)} ${url} needs one rate-limit tier`
-      });
-    }
   });
 }
 

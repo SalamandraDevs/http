@@ -63,13 +63,10 @@ export type AccessPluginOptions<TLevel extends string = RouteAccessLevel> = Read
  * - PublicRateLimit: Policy of the per-IP public tier.
  * - Store: Limiter store options forwarded to `@fastify/rate-limit`; when omitted, every
  *   check keeps its counters in process memory.
- * - TierGuard: When set, every route must declare exactly one public or exempt tier;
- *   `docsPrefix` names a scope whose tier comes from a scope-level hook.
  */
 export type RateLimitPluginOptions = Readonly<{
   publicRateLimit: RateLimitPolicy;
   store?: Pick<LimiterPluginOptions, 'redis' | 'skipOnError' | 'nameSpace'>;
-  tierGuard?: Readonly<{ docsPrefix?: string }>;
 }>;
 
 /**
