@@ -19,7 +19,9 @@ import type { RateLimitPluginOptions } from './types.js';
  * the private scope, which holds no route, so a route's `config.rateLimit` attaches no
  * library limiter and the published tiers are the only way to limit a route. Counters live
  * in the store from `options.store`, or in process memory when it is omitted. Which tier a
- * route gets comes from its declared access, through {@link accessPlugin}.
+ * route gets comes from its declared access, through {@link accessPlugin}. The tiers are
+ * built in the private scope and published on the registering scope, because a check keeps
+ * its own store and works for a request from any route.
  * @param fastify - Fastify registration scope.
  * @param options - Public tier policy and limiter store.
  */
@@ -27,11 +29,8 @@ async function rateLimitPluginImpl(
   fastify: FastifyInstance,
   options: RateLimitPluginOptions
 ): Promise<void> {
-  // A plain `register` opens an encapsulated scope: the library's decorations and hooks
-  // stay inside it. The tiers are built there and published on `fastify`, the registering
-  // scope, because a check keeps its own store and works for a request from any route.
-  await fastify.register(async (limits: FastifyInstance): Promise<void> => {
-    await limits.register(rateLimit, { ...options.store, global: false });
+  await fastify.register(async (scope: FastifyInstance): Promise<void> => {
+    await scope.register(rateLimit, { ...options.store, global: false });
 
     /**
      * Builds a hook from one limiter check.
@@ -40,23 +39,21 @@ async function rateLimitPluginImpl(
      * In memory every check has its own store; with Redis every check shares one key space,
      * so each tier's keys must carry the tier's own prefix.
      * @param policy - Requests allowed per key within the window.
-     * @param keyGenerator - Counter key; the client IP when omitted.
+     * @param keyGenerator - Counter key, prefixed with the tier's name.
      * @returns Hook that throws when the request's counter is over the limit.
      * @throws {CustomError} RATE_LIMIT_EXCEEDED from the returned hook when the limit is
      *   exceeded.
      */
     function rateLimitHook(
       policy: RateLimitPolicy,
-      keyGenerator?: RateLimitKeyGenerator
+      keyGenerator: RateLimitKeyGenerator
     ): RateLimitHook {
-      const check: RateLimitCheck = limits.createRateLimit({
-        ...policy,
-        ...(keyGenerator && { keyGenerator })
-      });
+      const check: RateLimitCheck = scope.createRateLimit({ ...policy, keyGenerator });
 
       return async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
         const result: RateLimitCheckResult = await check(request);
 
+        // `isAllowed` (allow list, unused) narrows the union so `isExceeded` can be read.
         if (result.isAllowed || !result.isExceeded) {
           return;
         }

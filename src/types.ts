@@ -14,7 +14,7 @@ declare module 'fastify' {
     requireDefaultTenantSession: (request: FastifyRequest) => Promise<void>;
     rateLimitHook: (
       policy: RateLimitPolicy,
-      keyGenerator?: RateLimitKeyGenerator
+      keyGenerator: RateLimitKeyGenerator
     ) => RateLimitHook;
     publicRateLimit: RateLimitHook;
     exemptRateLimit: RateLimitHook;

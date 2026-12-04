@@ -15,10 +15,24 @@ export type RateLimitHook = (
 /** Derives the key a rate-limit counter counts by. */
 export type RateLimitKeyGenerator = (request: FastifyRequest) => string;
 
-/** Limiter check built by `fastify.createRateLimit`, counted in its own store. */
+/**
+ * Limiter check built by `fastify.createRateLimit`, counted in its own store.
+ *
+ * @remarks
+ * Derived from the library's signature because `@fastify/rate-limit` exports no type for
+ * it.
+ * @internal
+ */
 export type RateLimitCheck = ReturnType<FastifyInstance['createRateLimit']>;
 
-/** Outcome of one {@link RateLimitCheck} for a request. */
+/**
+ * Outcome of one {@link RateLimitCheck} for a request.
+ *
+ * @remarks
+ * Derived from the library's signature because `@fastify/rate-limit` exports no type for
+ * it.
+ * @internal
+ */
 export type RateLimitCheckResult = Awaited<ReturnType<RateLimitCheck>>;
 
 /**
