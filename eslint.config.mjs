@@ -64,6 +64,7 @@ export default defineConfig(
           message: "Use a top-level `import type` instead of an inline `import('...')` type."
         }
       ],
+      'jsdoc/no-bad-blocks': 'error',
       'jsdoc/check-indentation': 'off',
       'jsdoc/check-tag-names': ['warn', { definedTags: ['group'] }],
       'jsdoc/tag-lines': 'off'

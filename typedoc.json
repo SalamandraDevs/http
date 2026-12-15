@@ -4,6 +4,7 @@
   "tsconfig": "tsconfig.json",
   "out": "docs-site",
   "readme": "README.md",
+  "projectDocuments": ["docs-pages/*.md"],
   "excludePrivate": true,
   "categorizeByGroup": true
 }

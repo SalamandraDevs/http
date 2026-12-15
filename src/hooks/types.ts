@@ -3,11 +3,9 @@ import type { RouteGenericInterface } from 'fastify';
 import type { RawReplyDefaultExpression } from 'fastify';
 import type { RawRequestDefaultExpression, RawServerDefault } from 'fastify';
 
-/**
- * What is this file for: shared type aliases for composing and specializing v1 pre-handler
- * hook arrays. They let a route-local hook array carry a route def so its hooks read the
- * request without assertions.
- */
+// What is this file for: shared type aliases for composing and specializing v1 pre-handler
+// hook arrays. They let a route-local hook array carry a route def so its hooks read the
+// request without assertions.
 
 /**
  * Ordered pre-handler hook array whose composed hooks receive a request typed by the route
