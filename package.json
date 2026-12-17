@@ -46,7 +46,7 @@
     "types"
   ],
   "peerDependencies": {
-    "@salamandradevs/core": "^0.5.0",
+    "@salamandradevs/core": "^0.6.0",
     "fastify": "^5.7.4",
     "fastify-plugin": "^5.1.0",
     "zod": "^4.5.4"
