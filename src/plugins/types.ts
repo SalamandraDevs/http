@@ -1,6 +1,4 @@
 import type { RateLimitPluginOptions as LimiterPluginOptions } from '@fastify/rate-limit';
-import type { BaseRecord, RecordFindCursor, FindResult } from '@salamandradevs/core';
-import type { IAccessTokenVerifier, IExecutionCtxProvider } from '@salamandradevs/core';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
 import type { OnRequestHooks } from '../hooks/types.js';
@@ -84,38 +82,6 @@ export type RateLimitPluginOptions = Readonly<{
 }>;
 
 /**
- * Options required to register the bearer access authentication boundary.
- *
- * - TokenVerifier: Verifier that turns a bearer access token into a session grant.
- */
-export type AuthenticationPluginOptions = Readonly<{
-  tokenVerifier: IAccessTokenVerifier;
-}>;
-
-/**
- * Options required to register the common authorization hooks.
- *
- * - DefaultTenantId: Tenant a session must belong to for default-tenant routes.
- */
-export type AuthorizationPluginOptions = Readonly<{
-  defaultTenantId: string;
-}>;
-
-/**
- * Options required to bind the baseline execution context of each request.
- *
- * - DefaultActorId: Actor bound before authentication establishes a session grant.
- * - DefaultTenantId: Tenant bound before authentication establishes a session grant.
- * - ExecutionCtx: Service-owned provider that binds the context to each request's async
- *   scope.
- */
-export type ExecutionContextPluginOptions = Readonly<{
-  defaultActorId: string;
-  defaultTenantId: string;
-  executionCtx: IExecutionCtxProvider;
-}>;
-
-/**
  * Options required to register the shared RFC 9457 error boundary.
  *
  * - RaiseError: When true, the boundary logs the full serialized error, including the stack
@@ -127,21 +93,3 @@ export type ErrorsPluginOptions = Readonly<{
   raiseError: boolean;
   problemTypeBase: URL;
 }>;
-
-/**
- * Reply-local cursor codec state prepared by the pagination decorator.
- *
- * - NextCursor: Opaque transport cursor to append to the successful response payload.
- */
-export type RecordCursor = Readonly<{
-  nextCursor: string;
-}>;
-
-/** Minimal record page item shape needed to prepare outgoing cursor metadata. */
-export type RecordCursorSource = Pick<BaseRecord, 'createdAt' | 'recordId'>;
-
-/** Request decorator that translates an optional HTTP cursor into Core pagination input. */
-export type DecodeCursor = (cursor: string | undefined) => RecordFindCursor | null;
-
-/** Reply decorator that prepares outgoing record pagination metadata. */
-export type EncodeCursor = <T extends RecordCursorSource>(result: FindResult<T>) => void;

@@ -183,8 +183,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0)
       '@salamandradevs/core':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/node@26.6.6)
+        specifier: ^0.6.0
+        version: 0.6.0(@types/node@26.6.6)(fastify-plugin@5.1.0)(fastify@5.12.8)
       '@types/eslint':
         specifier: ^9.6.1
         version: 9.6.1
@@ -368,9 +368,17 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@salamandradevs/core@0.5.0':
-    resolution: {integrity: sha512-1VE2Kg0zcOHEX0zbcD2/ou50P+gEkVhPjnZ50YDYkHoM3wkVW8DKlp16W/HdIKUJfGxZiVSIGUwrEz2Tyi+/UQ==}
+  '@salamandradevs/core@0.6.0':
+    resolution: {integrity: sha512-YevBVwXLy3M1dcTK6DZbve+Sw5StJsUXK/LVKeCW9D8MGY6eXjCRID6i7kXziAUtjK6sOmGt46FHtD7SREsz/Q==}
     engines: {node: '>=24'}
+    peerDependencies:
+      fastify: ^5.7.4
+      fastify-plugin: ^5.1.0
+    peerDependenciesMeta:
+      fastify:
+        optional: true
+      fastify-plugin:
+        optional: true
 
   '@salamandradevs/tools@0.2.0':
     resolution: {integrity: sha512-o8ITC0PAwUhkBHgegBAOX+HnQdQOWQBLZCB+7y0kpGWb9/qUY/ChbvTRe79tmIaLNLpF0jp3anyTR0By7RImLA==}
@@ -1384,13 +1392,16 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@salamandradevs/core@0.5.0(@types/node@26.6.6)':
+  '@salamandradevs/core@0.6.0(@types/node@26.6.6)(fastify-plugin@5.1.0)(fastify@5.12.8)':
     dependencies:
       '@salamandradevs/tools': 0.2.1
       jose: 6.2.17
       mongodb: 7.9.0
       mysql2: 3.24.6(@types/node@26.6.6)
       zod: 4.6.7
+    optionalDependencies:
+      fastify: 5.12.8
+      fastify-plugin: 5.1.0
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
       - '@mongodb-js/zstd'

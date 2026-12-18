@@ -1,7 +1,7 @@
 {
   "name": "@salamandradevs/http",
   "version": "0.6.1",
-  "description": "Fastify plugins: RFC 9457 problem responses, rate limiting, auth, execution context, and cursor pagination",
+  "description": "Fastify plugins: RFC 9457 problem responses, security headers, rate limiting, route access levels, and an outbound HTTP client",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "engines": {
@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@salamandradevs/core": "^0.5.0",
+    "@salamandradevs/core": "^0.6.0",
     "@types/eslint": "^9.6.1",
     "@types/node": "^26.3.0",
     "eslint": "^10.9.1",
@@ -83,8 +83,7 @@
     "rfc9457",
     "problem-details",
     "rate-limit",
-    "authentication",
-    "pagination",
+    "http-client",
     "zod"
   ]
 }
