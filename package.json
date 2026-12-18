@@ -1,6 +1,6 @@
 {
   "name": "@salamandradevs/http",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Fastify plugins: RFC 9457 problem responses, security headers, rate limiting, route access levels, and an outbound HTTP client",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
